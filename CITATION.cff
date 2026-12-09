@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these results or their accompanying code."
+title: "Spectral counterexamples to Rossman's conjectures for bipartite Möbius ladders and exact bounds for K₅,₅ ∖ C₁₀"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: CC-BY-4.0
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+preferred-citation:
+  type: unpublished
+  title: "Spectral counterexamples to Rossman's conjectures for bipartite Möbius ladders and exact bounds for K₅,₅ ∖ C₁₀"
+  year: 2026
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+keywords:
+  - Sidorenko inequality
+  - graph homomorphism density
+  - Möbius ladders
+  - spectral majorization
+  - finite geometry

@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/.zenodo.json
+!/CITATION.cff
+!/LICENSE
+!/README.md
+!/SHA256SUMS.txt
+!/rossman_spectral_counterexamples_mobius_ladders.tex
+!/rossman_spectral_counterexamples_mobius_ladders.pdf
+!/scripts/
+!/scripts/verify_all.py
+!/verification_summary.json

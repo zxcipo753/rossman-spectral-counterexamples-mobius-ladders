@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "resource_type": {"id": "publication-preprint"},
+    "title": "Spectral counterexamples to Rossman's conjectures for bipartite Möbius ladders and exact bounds for K₅,₅ ∖ C₁₀",
+    "publication_date": "2026-12-10",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0008-3096-1669"}]
+        },
+        "affiliations": []
+      }
+    ],
+    "description": "<p>The spectrum of a transfer matrix on binary projective anti-flags gives counterexamples to two conjectures of Rossman on bipartite Möbius ladders. A regular binary host of order 31 has partial-sum deficit 140. On a simple symplectic graph of order 255 the signed spectral sum is negative at exponent 5/4. The universal parameters in the interpolated conjecture are exactly 0 and 1. The fifth-moment surplus on the same binary family is positive.</p><p>For the five-rung ladder, the split graph satisfies a lower bound on every nonnegative kernel. Among biregular hosts, both closing-edge comparisons hold for binary two-weight kernels, two-weight Steiner two-designs, ternary bilinear Fourier kernels, bounded kernels of rank at most two, bounded kernels with vanishing centered third moments on one side, and square-free binary incidence hosts. Edge deletion on a mean-one biregular host is monotone through eight source edges and can reverse at nine. Rooted and entropy counterexamples and a classification of surviving triples in the half-rank sign model give obstructions to three approaches to the open five-rung Sidorenko inequality.</p>",
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "rights": [{"id": "cc-by-4.0"}],
+    "languages": [{"id": "eng"}],
+    "subjects": [
+      {"subject": "Sidorenko inequality"},
+      {"subject": "Graph homomorphism density"},
+      {"subject": "Möbius ladders"},
+      {"subject": "Spectral majorization"},
+      {"subject": "Finite geometry"}
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "rossman_spectral_counterexamples_mobius_ladders.pdf"
+  },
+  "license": {"id": "cc-by-4.0"}
+}

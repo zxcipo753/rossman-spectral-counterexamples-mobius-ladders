@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=.89in,bottom=.90in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Spectral counterexamples to Rossman's conjectures for bipartite Möbius ladders and exact bounds for K₅,₅ ∖ C₁₀},pdfauthor={Qian Peng and Peiwei Wu},pdfkeywords={Sidorenko inequality, Möbius ladder, homomorphism density, majorization, finite geometry}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ML}{\mathrm{ML}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Hom}{\operatorname{hom}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\definecolor{inkblue}{HTML}{255B72}
+\definecolor{ochre}{HTML}{98642E}
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\Large\bfseries Spectral counterexamples to Rossman's conjectures\\[2pt] for bipartite M\"obius ladders and exact bounds for \texorpdfstring{$K_{5,5}\setminus C_{10}$}{K(5,5) minus C(10)}}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}. ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the spectrum of Rossman's ladder transfer on point--hyperplane anti-flags over $\F_2$. A regular binary matrix of order 31 violates his partial-sum inequality by 140. A simple symplectic graph on 255 vertices has negative signed spectral sum at exponent $5/4$. Its positive perturbations disprove the interpolated conjecture at every interior parameter, leaving precisely the two endpoints. The same family has a positive fifth-moment surplus. For the five-rung ladder $K_{5,5}\setminus C_{10}$, we bound the density of its split graph on every nonnegative kernel and prove both closing-edge comparisons on six classes of biregular hosts. We also determine the first edge count at which biregular edge deletion can reverse, and identify obstructions to entropy bounds and to the half-rank sign construction. Sidorenko's inequality for the five-rung ladder remains open.
+\end{abstract}
+
+\section{The spectral question}
+For a bipartite graph $G=(U,V;E)$ and a nonnegative kernel $W$ on probability spaces $(X,\mu),(Y,\nu)$, write
+\[
+ t(G,W)=\E\prod_{uv\in E} W(X_u,Y_v),\qquad p_W=\E W(X,Y),
+\]
+with independent vertex labels of the indicated laws. The Sidorenko inequality for $G$ is $t(G,W)\ge p_W^{|E|}$. Sidorenko studied this inequality for bipartite sources in 1991 and 1993 \cite{sid91,sid93}. In September 2026 OpenAI exhibited a 35-vertex, 66-edge source violating it \cite[Theorem~1.1]{openai}. Its construction uses an incidence graph of triples on thirteen points. The much smaller cubic graph $H=K_{5,5}\setminus C_{10}$ remains an open case. We take its edges to be $x_i y_{i-1},x_i y_i,x_i y_{i+1}$ for $i\in\mathbb Z/5$. The two omitted diagonals of $K_{5,5}$ form a ten-cycle.
+
+Rossman \cite{rossman} proposed a spectral sufficient condition for all bipartite M\"obius ladders. For an entrywise nonnegative symmetric matrix $A$ of order $n$, his unnormalized transfer is
+\[
+ R(A)_{xy,uv}=\sqrt{A_{xy}A_{uv}}\,A_{xv}A_{uy}.
+\]
+In the expansion of $\Tr R(A)^5$ the two square roots at each state supply its rung, and the two remaining factors join consecutive rungs. Hence $\Hom(H,A)=\Tr R(A)^5$. Here $\Hom$ sums over all labelings, so that $t(H,A)=n^{-10}\Hom(H,A)$ on uniform atoms. In general the same identity with exponent $\ell$ counts the $\ell$-rung bipartite ladder.
+
+Let $\lambda_1\ge\cdots\ge\lambda_N$, $N=n^2$, be the transfer eigenvalues, and write $S_p=\sum_i\sgn(\lambda_i)|\lambda_i|^p$, with zero contributing zero. Rossman's Conjecture~3.2 asks whether $S_p$ is nonnegative and $S_p^{1/p}$ is nonincreasing for $p\ge1$. He calls such a spectrum \emph{pseudo-positive}. His separate proposal in \cite[\S6]{rossman} is
+\[
+ \sum_{i=2}^k\lambda_i+\sum_{i=N-k+2}^N\lambda_i\ge0
+ \qquad (2\le k\le N).\tag{$**$}
+\]
+Conjecture~4.2 asks for pseudo-positivity of $M_A(t)_{xy,uv}=(A_{xy}A_{uv})^t(A_{xv}A_{uy})^{1-t}$ for positive symmetric $A$ of Frobenius norm one. With the entrywise power $A=G^{\circ 3/2}$, the parameter $t=1/3$ gives $R(G)$. Schmidt's October 2026 preprint proves the spectral comparisons for nonnegative symmetric hosts of rank at most two and for positive semidefinite hosts of rank at most three, and gives counterexamples to Conjecture~4.2 for $2/3<t<1$ \cite[Theorems 4.3, 5.2 and 6.1]{schmidt}. The obstacle at the ladder parameter is to separate the negative spectrum from the positive spectrum remaining after the largest eigenvalue is removed.
+
+A binary matrix offers two advantages. Its support fixes the transfer for every interior $t$, and its two-step walks can be counted without diagonalizing an $n^2$-dimensional matrix. We use the nonincidence relation between points and hyperplanes in binary projective space. Relations on these anti-flags have also been studied from the viewpoint of finite geometry \cite{pankov}.
+
+\begin{theorem}[Anti-flag spectrum]\label{th:spectrum}
+Let $d\ge3$, $L=2^{d-2}$ and $n=4L-1$. On the nonzero vectors of $\F_2^d$ put $A_{xy}=\ind_{x\cdot y=1}$. Restrict $R(A)$ to the supported ordered pairs $(x,y)$, and denote this restriction by $K$. The eigenvalues of $K/L$ and their multiplicities are
+\[
+\begin{array}{c|ccccc}
+\text{eigenvalue}&2L+1&1+\sqrt L&1-\sqrt L&1/2&-1\\[2pt]
+\hline
+\text{multiplicity}&1&4L-2&4L-2&P&M
+\end{array}
+\]
+where $P=8(2L-1)(L-1)/3$ and $M=(2L-1)(4L-1)/3$. Coincidences add multiplicities. The full transfer adds $n^2-2Ln$ zeros. In even dimension a simple loopless graph has the same spectrum.
+\end{theorem}
+
+\begin{proof}
+Each row of $A$ has $2L$ ones. Two distinct rows have $L$ common ones, since they give two independent linear equations. Thus $AA^\top=L(I+J)$ for the all-ones matrix $J$. For a row function $f(x)$ on the supported pairs,
+\[
+ (Kf)(x,y)=Lf(x)+L(A^\top f)(y).
+\]
+Indeed the intermediate row must be adjacent to $y$, and its codegree with $x$ is $L$ except at $x$, where it is $2L$. The transposed formula holds for column functions. These two function spaces intersect in the constants since two rows always have a common neighbor. On constants the eigenvalue is $\rho=L(2L+1)$. Each of the $n-1$ centered singular pairs of $A$ has singular value $\sqrt L$ and gives a two-dimensional invariant space with diagonal coefficients $L$ and off-diagonal coefficients $L\sqrt L$. Together they exhaust the sum of the row and column spaces.
+
+Fix supported pairs $s=(x,y)$ and $t=(u,v)$. Write $a=x\cdot v$, $b=u\cdot y$ as ordinary bits and $D_x=\ind_{x=u}$, $D_y=\ind_{y=v}$. We claim that
+\begin{equation}\label{eq:walk}
+ 2(K^2)_{st}=L^2(1+D_x)(1+D_y)-L(1-2a-2b+ab).
+\end{equation}
+An intermediate $(z,w)$ has $z\cdot y=z\cdot v=w\cdot x=w\cdot u=1$ and $z\cdot w=1$. Without the last condition there are $L^2(1+D_x)(1+D_y)$ choices. Subtract the character sum of $(-1)^{z\cdot w}$ and divide by two. If $y\ne v$, summing over $z$ restricts $w$ to the span of $y,v$. Only $y,v,y+v$ can contribute, with respective sums $-Lb,-La,L(1-a)(1-b)$. If $y=v$, then $a=b=1$ and the only contributing $w=y$ gives $-2L$. This proves \eqref{eq:walk}.
+
+The kernels $1,D_x,D_y,a,b$ map into the sum of the row and column spaces, while $D_xD_y=I_{st}$ and $ab=K_{st}$. Symmetry makes the orthogonal complement invariant. There \eqref{eq:walk} reads $(K-LI/2)(K+LI)=0$. Its two multiplicities satisfy
+\[
+ P+M=2Ln-(2n-1),\qquad
+ \tfrac L2P-LM=2Ln-\rho-2L(n-1),
+\]
+because every supported pair has a loop. Solving gives the table. Finally a nondegenerate alternating form in even dimension has matrix $B$ with $x^\top Bx=0$. Replacing $y$ by $By$ permutes columns and relabels both column indices of the transfer. The resulting binary host is symmetric with zero diagonal.
+\end{proof}
+
+\begin{theorem}[Failure of the spectral conjectures]\label{th:fail}
+Inequality $(**)$ fails at $n=31$, $k=186$. Conjecture~3.2 fails at $p=5/4$ on a simple graph of order 255, and the normalized signed powers satisfy $Z_2<1<Z_5$ on a simple graph of order 1023, where $Z_p=S_p/\rho^p$. The universal parameters in Conjecture~4.2 are exactly $0$ and $1$. Moreover $(**)$ can fail on tensor powers of hosts satisfying it, including a tensor square and a power of a two-atom host.
+\end{theorem}
+
+\begin{proof}
+At $L=8$ the 185 negative entries of the spectrum of $K/L$ comprise 30 copies of $1-\sqrt8$ and 155 copies of $-1$. The largest 185 entries after the Perron root are 30 copies of $1+\sqrt8$ and 155 copies of $1/2$. The unscaled sum in $(**)$ is $8(60-155/2)=-140$. More generally $P\ge M$ for $L\ge 2$. Taking $k=1+(4L-2)+M$ gives $L(2L-1)(25-4L)/6$ for $d\ge5$.
+
+At $L=64$ the signed $5/4$-sum for $K/L$ is
+\[
+ 129^{5/4}+254(9^{5/4}-7^{5/4})+21336\,2^{-5/4}-10795.
+\]
+The fourth powers of $17/5,7/4,8/5,27/64$ are respectively greater than $129$, greater than $9$, less than $7$, and greater than $1/32$. The sum is therefore strictly less than
+\[
+ 129\,\tfrac{17}{5}+254\bigl(9\,\tfrac74-7\,\tfrac85\bigr)
+     +21336\,\tfrac{27}{64}-10795=-\tfrac{7983}{40}.
+\]
+Take the alternating form to obtain the simple graph. At $L=256$ substitution into the table gives the purely rational witness
+\[
+ Z_2=\frac{241196}{263169}<1<\frac{584855788033}{584844679404}=Z_5 .
+\]
+In particular the normalized signed root increases between two and five.
+
+For binary $A$, every interior $M_A(t)$ equals $R(A)$. To meet the strict positivity hypothesis, replace the zeros of the 255-vertex host by $\epsilon=2^{-30/s}$, where $s=\min(t,1-t)$. Each formerly zero entry of $M_A(t)$ changes by at most $\epsilon^s$, and entries equal to one keep their value. After division by 64 the perturbation has operator norm at most $255^2/(64\cdot2^{30})<2^{-20}$ by the maximum row sum. Weyl's inequality puts each scaled eigenvalue within $2^{-20}$ of its old value, hence in $[-130,130]$. The derivative of $\sgn(x)|x|^{5/4}$ has magnitude at most $(5/4)130^{1/4}<5$ there. The signed sum changes by less than $5\cdot255^2\,2^{-20}<1$. The perturbed matrix $(1-\epsilon)A+\epsilon J$ is nonsingular because it acts as $(1-\epsilon)A$ on centered vectors and has positive eigenvalue on constants. Frobenius normalization multiplies the transfer by a positive scalar.
+
+At $t=1$ the matrix is $\mathrm{vec}(A)\mathrm{vec}(A)^\top$. At $t=0$ it is $(A\otimes A)$ followed by interchange of the tensor factors. If the eigenvalues of $A$ are $\alpha_i$, the vectors $u_i\otimes u_i$ give $\alpha_i^2$, and the symmetric and antisymmetric combinations of $u_i\otimes u_j$ give $\pm\alpha_i\alpha_j$ for $i<j$. Thus the signed root at zero is the ordinary $\ell_p$ norm of $(\alpha_i^2)_i$. Both endpoints work, as observed in \cite[Proposition~4.3]{rossman}.
+
+For the tensor assertion let $L=4$. The supported spectrum is $36,12,2,-4$ with multiplicities $1,14,56,49$. Insert the 105 zero eigenvalues and discard 36. For length $k$ let $D_k$ be the sum of the largest and smallest $k$ entries of this tail. It is piecewise linear in $k$, with values $0,112,42,84,84,126,56,168$ at the successive breakpoints $0,14,49,70,154,175,210,224$. Thus the seed satisfies $(**)$.
+
+Transfers multiply under tensor products up to permutation. Weak dominance of the decreasing positive tail over the decreasing negative magnitudes, a necessary consequence of $(**)$, would imply dominance of every hinge sum with hinge $(x-c)_+$. Indeed the hinge sum is the maximum of the prefix sums minus their lengths times $c$, including the empty prefix. At $c=24$, after dropping the Perron root of the square, the positive products above the hinge are $432,144,72$ with multiplicities $28,196,112$. The negative magnitudes above it are $144,48$ with multiplicities $98,1372$. The hinge sums are $40320<44688$.
+
+Finally take $A=\left(\begin{smallmatrix}0&1\\1&(70/39)^{1/3}\end{smallmatrix}\right)$ and put $g=70/39$. On its three supported pairs the diagonal of $R(A)$ is $(1,1,g)$ and its upper off-diagonal is $(0,\sqrt g,\sqrt g)$. The antisymmetric vector gives 1. The other block has trace $1+g$ and determinant $-g$, giving the normalized spectrum $1,a,-b$, where $a=3/10$ and $b=21/130$. The zero-padded seed satisfies $(**)$ since $a>b$. At the seventeenth tensor power use $c=a^3b^2$. With the Perron product excluded, the exact hinge difference is
+\[
+ \sum_{\substack{i,j\ge0\\1\le i+j\le17}}(-1)^j
+ \binom{17}{i}\binom{17-i}{j}(a^ib^j-c)_+=-\frac{84609}{10562500}.
+\]
+The binomial coefficients count the positions of the two non-Perron factors.
+\end{proof}
+
+\subsection{The fifth moment on the counterexamples}
+For $L\ge2$ the spectrum gives the exact identity
+\begin{equation}\label{eq:phase}
+ Z_p-1=\frac{(4L-2)((\sqrt L+1)^p-(\sqrt L-1)^p)+2^{-p}P-M}{(2L+1)^p}.
+\end{equation}
+For fixed $p>1$, the mean value theorem makes the first term on the right $O_p(L^{(1-p)/2})$ after division by $(2L+1)^p$. The remaining term is asymptotic to $8(2^{1-p}-1)L^{2-p}/(3\cdot2^p)$. It dominates for $p<3$. For $p\ge3$ the difference in parentheses is at least its value $6L+2$ at three, since $u^p\log u$ increases for $u\ge1$, and is negative for $0<u<1$. Then $(4L-2)(6L+2)>M$. Figure~\ref{fig:phase} gives the regimes.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->,thick] (0,0)--(13.8,0) node[right]{$p$};
+\foreach \x/\v in {0.5/1,4.8/2,9/3}{\draw (\x,.09)--(\x,-.09) node[below=2pt]{$\v$};}
+\draw[inkblue,very thick] (.65,.17)--(4.65,.17);
+\draw[inkblue,very thick] (4.95,.17)--(8.85,.17);
+\draw[ochre,very thick,->] (9,.17)--(13.4,.17);
+\node[above,inkblue] at (2.65,.23){$Z_p\to-\infty$};
+\node[above,inkblue] at (6.9,.23){$Z_p\to1^-$};
+\node[above,ochre] at (11.2,.23){$Z_p>1$};
+\fill (4.8,0) circle (2pt);
+\node[below] at (4.8,-.49){$Z_2\to 2/3$};
+\end{tikzpicture}
+\caption{The Perron-normalized signed sum at fixed exponent as $d\to\infty$. The strict inequality on the right holds in every dimension $d\ge3$, including at $p=3$.}\label{fig:phase}
+\end{figure}
+
+At the fifth moment this gives
+\begin{equation}\label{eq:fifth}
+ Z_5=1+\frac{(2L-1)(80L^2+155L+17)}{4(2L+1)^5},\qquad
+ \frac{t(H,A)}{p_A^{15}}=Z_5\left(\frac{(4L-1)(2L+1)}{8L^2}\right)^5>1.
+\end{equation}
+The second identity uses $p_A=2L/(4L-1)$ and the trace formula. At $d=8$ the exact density ratio is
+\[
+ \frac{154113166307124836578125}{151115727451828646838272}\simeq 1.01983539.
+\]
+
+
+
+\section{Opening the five-rung ladder}
+Form $F_{\rm mid}$ by replacing $x_0y_4$ with an edge from a new row leaf to $y_4$. In the same way split $x_4y_0$ to obtain $F_J$. Thus all three graphs have fifteen edges and the same five degree-three columns. Write
+\[
+ h=t(H,W),\qquad m=t(F_{\rm mid},W),\qquad j=t(F_J,W).
+\]
+On a biregular host of mean $p_W$ each split leaf contributes $p_W$. We can then compute $m$ and $j$ on the once- and twice-deleted graphs by supplying one and two factors of $p_W$, respectively.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.83cm,y=.73cm,font=\small]
+\foreach \panel/\offset/\name in {0/0/{F_J},1/6/{F_{\rm mid}},2/12/{H}}{
+ \begin{scope}[shift={(\offset,0)}]
+ \draw[black!65] (0,0)--(4,0) (0,1)--(4,1);
+ \foreach \i in {0,...,4}{\draw[black!65] (\i,0)--(\i,1);}
+ \ifnum\panel>0
+  \draw[inkblue,very thick] (4,0) .. controls (4.40,0) and (4.65,.40) .. (4.65,.92) .. controls (4.65,2.20) and (-.35,2.30) .. (0,1);
+  \node[inkblue,font=\footnotesize] at (2,2.30){$x_4y_0$};
+ \else
+  \draw[inkblue,thick,dashed] (0,1)--(-.37,1.48);
+  \fill[inkblue] (-.37,1.48) circle (2.2pt);
+ \fi
+ \ifnum\panel<2
+  \draw[ochre,thick,dashed] (4,1)--(4.37,1.48);
+  \fill[ochre] (4.37,1.48) circle (2.2pt);
+ \else
+  \draw[ochre,very thick,dashed,preaction={draw=white,line width=2.7pt,solid}] (0,0) .. controls (-.65,-.65) and (0,-1.12) .. (2,-1.12) .. controls (3.9,-1.12) and (3.55,.55) .. (4,1);
+  \node[ochre,font=\footnotesize] at (2,-.60){$x_0y_4$};
+ \fi
+ \foreach \i in {0,2,4}{\fill (\i,0) circle (2.4pt);\draw[fill=white] (\i,1) circle (2.4pt);}
+ \foreach \i in {1,3}{\fill (\i,1) circle (2.4pt);\draw[fill=white] (\i,0) circle (2.4pt);}
+ \node at (2,-1.53){$\name$};
+ \end{scope}}
+ \node at (5,-1.53){$\longrightarrow$};
+ \node at (11,-1.53){$\longrightarrow$};
+\end{tikzpicture}
+\caption{The five rungs run from 0 to 4 in each panel. Filled vertices are rows and open vertices are columns. Identifying the left leaf with $x_4$ restores $x_4y_0$ (solid arc). Identifying the right leaf with $x_0$ then restores $x_0y_4$ (dashed arc).}\label{fig:strip}
+\end{figure}
+
+\begin{theorem}[The split bound and closing comparisons]\label{th:strip}
+Put $s(y)=\int W(x,y)\,d\mu(x)$, $c_2(y,v)=\int W(x,y)W(x,v)\,d\mu(x)$, and
+\[
+ Z=\int s^3\,d\nu,\qquad B=\iint s(y)s(v)c_2(y,v)^2\,d\nu(y)d\nu(v).
+\]
+Every nonnegative measurable host satisfies $j\ge Z^5\ge p_W^{15}$. When $0<Z<\infty$ it satisfies the sharper chain
+\begin{equation}\label{eq:split}
+ j\ge B^4/Z^3\ge Z^5\ge p_W^{15}.
+\end{equation}
+If $Z=0$ all three densities vanish. On each of the following classes $h\ge m\ge j$.
+\begin{enumerate}
+\item Two-weight dot-product hosts on the nonzero vectors of $\F_2^d$, $d\ge1$, including their symplectic presentations.
+\item Two-weight point--block incidence hosts of finite Steiner $2$-designs, with uniform distributions on the two sides.
+\item The uniform kernels $f(u+v+x\cdot y)$ on $\F_3\times\F_3^D$, for every $D\ge0$ and every $f:\F_3\to[0,\infty)$. Heawood and M\"obius--Kantor densities on these hosts also satisfy the Sidorenko inequality.
+\item Bounded biregular kernels of rank at most two, on arbitrary probability spaces.
+\item Bounded biregular kernels of positive mean with vanishing centered third moments on one side. On the row side the condition is
+\[
+ \int V(x,a)V(x,b)V(x,c)\,d\mu(x)=0\quad\text{for almost all }(a,b,c),
+ \qquad V=W/p_W-1.
+\]
+\item Uniform binary incidence hosts of finite $C_4$-free biregular graphs.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The strip identity}
+Suppose first that $0<Z<\infty$. Give the columns the law $d\widehat\nu=s^3\,d\nu/Z$ and set $A(x,y)=W(x,y)/s(y)$ on its support. Discard zero columns. Since each column has degree three, this change extracts $Z^5$ from each density. Each row leaf now integrates to one. Equip rung states $s_0=(x,y)$ with the probability $d\pi=A\,d\mu\,d\widehat\nu$. For $t_0=(u,v)$ set
+\[
+ D(s_0,t_0)=A(x,v),\qquad T(s_0,t_0)=A(x,v)A(u,y).
+\]
+We write $T^{[k]}$ for the path kernel obtained by integrating $k-1$ intermediate states against $\pi$. The five rung factors come from the measures and the eight cross factors from $T^{[4]}$. Consequently
+\begin{equation}\label{eq:path}
+ (h,m,j)=Z^5\iint T^{[4]}(s_0,t_0)
+      \big(T(s_0,t_0),D(s_0,t_0),1\big)\,d\pi(s_0)d\pi(t_0).
+\end{equation}
+Path reversal permits either orientation of $D$. For $l=T\ind$, symmetry and two applications of Cauchy--Schwarz give
+\[
+ j/Z^5=\|Tl\|_2^2\ge\bigl(\E_\pi l^2\bigr)^2
+      \ge(\E_\pi l)^4=t(C_4,A)^4 .
+\]
+Here $\E_\pi Tl=\E_\pi l^2$. If a moment is infinite, truncate $T$ against the fixed measure $\pi$ and pass upwards by monotone convergence. Integrating the rows first gives $t(C_4,A)=B/Z^2$. Integrating the columns first writes the same four-cycle density as $\E_{x,u}P(x,u)^2$ with $P(x,u)=\int A(x,y)A(u,y)d\widehat\nu(y)$ and $\E P=1$. Finally Jensen gives $Z\ge p_W^3$. Truncating $W$ in the original measure extends $j\ge Z^5$ to $Z=\infty$. This proves \eqref{eq:split} with its endpoint conventions.
+
+The rest of the proof concerns the two closing edges. By homogeneity we can normalize a positive biregular mean to one. Coregliano and Razborov \cite[Theorem~3.1]{cr} show that biregular hosts suffice for the unrestricted Sidorenko question. In fact a dimension-independent bound $h\ge c>0$ on that class would suffice by applying it to tensor powers, whose densities multiply, and taking roots.
+
+\subsection{Two weights on binary anti-flags}
+Let $N=2^d$ and $I(x,y)=\ind_{x\cdot y=1}$ on the nonzero vectors. For an active edge set $F$ write $v(F)$ for its number of nonisolated vertices and $A_U$ for the binary biadjacency matrix of $U\subseteq F$. The character expansion is
+\begin{equation}\label{eq:binary}
+ t(F,I)=\frac{\sum_{U\subseteq F}(-1)^{|U|}
+              N^{v(F)-\rk_{\F_2}A_U}}
+            {2^{|F|}(N-1)^{v(F)}} .
+\end{equation}
+Indeed $\ind_{x\cdot y=1}=(1-(-1)^{x\cdot y})/2$. With zeros allowed, averaging the character product over the column labels forces $\rk A_U$ independent vector equations on the row labels. Their probability is $N^{-\rk A_U}$. Requiring every active dot product to be one already excludes zero labels at every nonisolated vertex, which supplies the conditioning factor in \eqref{eq:binary}.
+
+Let $E_g$ be the surviving ladder edges after $g=0,1,2$ deletions in Figure~\ref{fig:strip}. For a relation $I'$ of mean $p'$ form the polynomial
+\[
+ P_g(z)=(1+zp')^g\sum_{F\subseteq E_g} z^{|F|} t(F,I').
+\]
+It is the appropriate split density on $1+zI'$. For $I'=I$ use \eqref{eq:binary} and $p'=N/(2(N-1))$. For $I'=1-I$ replace $z^{|F|}$ inside the sum by $(-z)^{|F|}(1+z)^{15-g-|F|}$ applied to $t(F,I)$, and use the complementary mean. Set $D_g=2^{15}(N-1)^{12}(P_g-P_{g+1})$, $g=0,1$. Each coefficient in $z$ is a polynomial in $N$ of degree at most 12. The active vertices contribute at most ten denominator factors and the leaves contribute at most two. Each numerator has degree at most its denominator degree.
+
+For each $z$ coefficient form the vector of its values at $N=8,\ldots,20$. Record its first entry and replace the vector $v$ by $(v_{i+1}-v_i)_i$ until empty. The recorded entries are its coefficients in $\binom{N-8}{i}$, by Pascal's identity. Summing the positive entries over $z^0,\ldots,z^{15}$ gives 144 for $D_0$ and 110 for $D_1$, in each orientation of the weights. All remaining entries are zero. At $N=2,4$ direct substitution gives nonnegative ordinary coefficients. These integer counts use only \eqref{eq:binary} and the stated recurrence. Since $\binom{N-8}{i}\ge0$ at the remaining admissible integers, both gaps are nonnegative for $z\ge0$. A common positive baseline reduces any pair of weights to one of these two cases by scaling. Continuity includes a zero baseline. This proves part~1.
+
+\subsection{Steiner incidence and nonincidence}
+Write $v,k,r$ for the numbers of points, points per block, and blocks through a point in a $2$-$(v,k,1)$ design. Then $v=1+r(k-1)$ and there are $vr/k$ blocks. A single block gives a constant kernel. Otherwise $r>1$, and the point incidence product $(r-1)I+J$ has rank $v$. Hence $vr/k\ge v$ and $r\ge k\ge2$. We sample rows as blocks. Transposing a biregular host preserves all three densities because split leaves contribute the mean and strip reversal exchanges the two possible single closing edges.
+
+Expose the five column labels first. An equality pattern with $a$ distinct labels is a partition of the ordered positions, with parts numbered in order of first appearance. Among at most five distinct points, record the family $C$ of collinear triples. Two blocks meet in at most one point. Thus $C$ is empty, consists of all triples of one $s$-set ($3\le s\le5$), or consists of two triples meeting at a point. Indeed three distinct lines each containing at least three exposed points need at least $9-3=6$ points.
+
+Let $(x)_i=x(x-1)\cdots(x-i+1)$. To count ordered injections realizing exactly a specified $C$, first count injections satisfying its required collinearities. The three cases above give, respectively,
+\[
+ (v)_a,\qquad vr(k-1)_{s-1}(v-s)_{a-s},\qquad
+ vr\big((r-1)(k-1)_2^2+(k-1)_4\big).
+\]
+For one line specify its first point, its block, the rest of the points on the line, and then the unrestricted points. For two triples choose their common point and use distinct blocks, or put all five points on the first block. Subtract the exact counts of all strict supersets of $C$ in decreasing order of size. Denote the result by $w(C)$. This subtraction also handles parameter values at which a pattern is impossible.
+
+Here are explicit row factors for reproducing the polynomial. If $T$ is a set of at most three distinct exposed labels, a uniform block contains $T$ with probability $q_C(T)$ given by $1$ for $T=\varnothing$, $k/v$ for a singleton, $k/(vr)$ for a pair or a triple in $C$, and zero otherwise. For the complementary relation use $q'_C(T)=\sum_{U\subseteq T}(-1)^{|U|}q_C(U)$. For an ordered list $S$ of neighboring slots, the scaled row factor is
+\[
+ L_C(S)=vr\sum_{U\subseteq [|S|]} z^{|U|} q_C(\{S_i:i\in U\}),
+\]
+using $q'_C$ for nonincidence. Repeated labels collapse only after the slots are chosen. For each equality pattern and each $C$, multiply the five ordinary row factors for $E_g$, the $g$ singleton factors of the split leaves, and $2-g$ empty factors. Multiply by $w(C)$ and sum. This gives $v^5(vr)^7P_g(z)$, since the column sampling denominator is $v^5$ and there are seven scaled row factors.
+
+Put $k=2+u$, $r=k+s$. The separate degrees of the resulting polynomials in $(u,s,z)$ are at most $(31,19,15)$. In fact $v$ has separate degrees $(2,1)$ and $vr$ has degrees $(3,2)$. The displayed count formulas have degrees at most $(10,5)$, unchanged by subtraction, and each scaled row contributes at most $(3,2)$. Evaluate the two numerator differences on $0\le u\le31$, $0\le s\le19$. Apply the forward-difference recurrence first in $s$ and then in $u$ to each ordinary $z$ coefficient. The following finite certificate gives the number of strictly positive coefficients in $\binom ui\binom sj z^l$. The minimum in each array is zero.
+\[
+\begin{array}{l|rr}
+ &h-m&m-j\\\hline
+\text{incidence}&2726&2015\\
+\text{nonincidence}&4080&2700
+\end{array}
+\]
+The recurrence enumerates all equality patterns by adjoining the next slot to any existing part or creating one new part. Thus the grid computes the entire numerator polynomial, even at grid values that do not support an actual design. Its basis is nonnegative on the admissible integers. The baseline argument from the binary case proves part~2.
+
+\subsection{A ternary Fourier family}
+Let $\omega=e^{2\pi i/3}$ and expand each factor of $f(u+v+x\cdot y)$ in additive characters. A labeling $C$ of the edges by $0,1,2$ survives the uniform offset integrals precisely when every row and column sum vanishes modulo three. Write $C$ also for its matrix, with zero elsewhere. Integrating the vector labels gives $z^{\rk_{\F_3}C}$ with $z=3^{-D}$, by the same independent-equations argument as for \eqref{eq:binary}. The kernel is biregular, of mean $\bar f$. These hosts have unbounded rank. For $f=\ind_{\{0\}}$ a nontrivial offset Fourier sector maps, up to a scalar, by the invertible matrix $(\omega^{x\cdot y})_{x,y}$.
+
+Every permutation of $\F_3$ is affine. Scaling and translating a row offset, scaling the column offset, and scaling one vector variable realize any such permutation in the model. Thus the three values of $f$ can be taken as $a,a+b,a+b+c$ with $a,b,c\ge0$. The three Fourier numerators, up to exchanging the nontrivial characters, are $U=3a+2b+c$, $V=-b+c\omega$ and $\overline V$. For a flow with $n_1,n_2$ nonzero labels of each kind and rank $r$, its contribution after clearing denominators and taking twice the real part is
+\[
+ z^r U^{e-n_1-n_2}\!\sum_{i=0}^{n_1}\sum_{j=0}^{n_2}
+ \binom{n_1}{i}\binom{n_2}{j}(-b)^{n_1+n_2-i-j}c^{i+j}
+ \big(3\ind_{i\equiv j\ (3)}-1\big).
+\]
+Here $e=15$ for each strip graph, so the absent edges supply the numerator $U$ of the mean. For the other two graphs $e$ is their edge count. The common divisor is $2\cdot3^e$.
+
+For a fully specified enumeration, orient edges from rows to columns, choose a spanning tree, and assign free residues to the chords. Add each chord's residue times the alternating $+1,-1$ labeling around its fundamental cycle, starting with $+1$ at the chord. The result has the prescribed chord labels, and a tree admits only the zero flow, by leaf removal. Thus every flow occurs once. For Heawood use the seven triples $\{i,i+1,i+3\}$ modulo seven. For M\"obius--Kantor use the generalized Petersen graph $G(8,3)$, with an outer octagon, spokes, and inner edges of step three.
+
+For each ordinary monomial $a^i b^j c^k$ in a difference, let $p_l$ be its coefficient at $z^l$ and let $d$ be the largest flow rank in the comparison. Its Bernstein coefficient of index $s$ is $\sum_{l\le s}p_l\binom{s}{l}/\binom{d}{l}$, by the binomial theorem. The Bernstein basis $\binom ds z^s(1-z)^{d-s}$ is nonnegative on $[0,1]$. Against the constant host only the zero flow is subtracted. Summing the displayed contributions over fundamental-cycle labelings gives the following coefficients.
+\[
+\begin{array}{l|r|r|r}
+\text{difference}&d&\text{positive entries}&\text{negative entries}\\\hline
+h-m&4&504&0\\
+m-j&4&345&0\\
+t(\mathrm{Heawood},W)-\bar f^{21}&6&1160&0\\
+t(\text{M\"obius--Kantor},W)-\bar f^{24}&7&1824&0
+\end{array}
+\]
+The flow counts for the three strip graphs are $729,243,81$, and for the last two graphs they are $6561,19683$. This proves part~3. For comparison, the Desargues graph satisfies the unrestricted inequality by the reflection-graph theorem of Conlon and Lee \cite{cl}. Its two parts are the 2- and 3-subsets of $[5]$, with inclusion as adjacency. This is the coset graph of the corresponding maximal parabolics of $S_5$.
+
+\subsection{Rank two and centered third moments}
+At mean one a nonconstant rank-two biregular kernel has singular expansion $W=1+\sigma f(x)g(y)$ with $f,g$ centered and of unit second moment. Constants give the first singular pair. The associated averaging operator is an $L^2$ contraction by Jensen and the two marginal conditions, so $0<\sigma\le1$. Put
+\[
+ a=\E f^3,\quad b=\E g^3,\quad v=\sigma^2,\quad z=\sigma ab,\quad s=a^2+b^2.
+\]
+The first two moments of $fg$ under $W\,d\mu\,d\nu$ are $\sigma$ and $1+z$. Thus $z\ge v-1$. The constant rank-one case gives equality throughout.
+
+Expand the edge product using $1$ or $\sigma fg$. A leaf in the chosen subset kills the term. A surviving subset with $k$ edges, $i$ cubic rows and $l$ cubic columns contributes $\sigma^k a^i b^l$. For $h-m$ keep the subsets containing $x_0y_4$. For $m-j$ keep those containing $x_4y_0$ and omitting $x_0y_4$. Removing common factors gives
+\[
+ h-m=\sigma^4(A_2+sB_2),\qquad m-j=\sigma^6(A_3+sB_3),
+\]
+where
+\begin{align*}
+ A_2={}&1+v(7+2z)+v^2(15+36z+10z^2)\\
+       &+v^3(9+70z+116z^2+65z^3+14z^4+z^5),\\
+ B_2={}&3v^2+v^3(23+22z+4z^2),\\
+ A_3={}&5+v(10+16z+3z^2)+v^2(1+14z+22z^2+9z^3+z^4),\\
+ B_3={}&2v+v^2(11+8z+z^2).
+\end{align*}
+One direct coefficient rule is to run through the subsets of the fifteen listed edges, take $t=\min(i,l)$ and replace $\sigma^ka^ib^l$ by $\sigma^{k-t}z^t a^{i-t}b^{l-t}$. The residual exponent pairs are $(0,0),(2,0),(0,2)$, with equal multiplicities for the last two. This gives the four polynomials above.
+
+For $z\ge0$ their signs are immediate. For $-1<z\le0$ put $t=1+z$, $u=v/t$. Then $u,t\in[0,1]$. The $B$'s are nonnegative since $23+22z\ge1$ and $11+8z\ge3$. For either $A$ write $A(ut,t-1)=\sum p_{kl}u^kt^l$. At bidegree $(d,e)$ the Bernstein entry $(i,j)$ is
+\[
+ \sum_{k\le i,\ l\le j}p_{kl}
+       \frac{\binom ik\binom jl}{\binom dk\binom el}.
+\]
+Substitution gives row minima $(1,1,1,1)$ for $A_2$ at $(3,8)$ and $(5,19/4,9/2)$ for $A_3$ at $(2,6)$. The basis sums to one. The endpoint $z=-1$ forces $v=0$. Thus
+\[
+ h-m\ge\sigma^4,\qquad m-j\ge\tfrac92\sigma^6,
+\]
+which proves part~4 on rectangular as well as symmetric hosts.
+
+For part~5 let $W=1+V$ satisfy the stated third-moment condition on rows. Expand over edge subsets of any simple subcubic bipartite graph with at most five row vertices. The zero marginals remove leaves and the moment condition removes cubic rows. Suppress each remaining nonisolated row, of degree two, into an edge with kernel $P=V^*V$. The result is a loopless multigraph with at most five edges and degrees two or three. Every component with only degree-two vertices contributes $\Tr P^l\ge0$, including parallel-edge cycles of length two. Any other component has precisely two vertices of degree three: the number is positive and even, and four such vertices would need at least six edges. Suppressing its degree-two paths gives either three paths between the two cubic vertices, or two cycles connected by one path.
+
+In the three-path case of lengths $a,b,c$ the integral is that of the pointwise product $P^a(y,z)P^b(y,z)P^c(y,z)$ of operator kernels. Each power has Gram form since $P^{2l}=(P^l)^*P^l$ and $P^{2l+1}=(VP^l)^*(VP^l)$. Tensor the three feature maps. The integral is the squared norm of their mean. In the two-cycle case the edge bound forces two double edges joined by one edge. Its integral is $\ip{d}{Pd}\ge0$ for $d(y)=\int P(y,z)^2d\nu(z)$. Boundedness permits the integrations throughout. Each surviving subset thus contributes nonnegatively, and inclusion of edge sets proves both comparisons. If the centered third moments vanish on both sides, only disjoint unions of even cycles survive for every subcubic source, with no size restriction.
+
+\subsection{Square-free biregular incidence}
+Let a nonempty binary host have row degree $d$, column degree $e$, $N$ edges and mean $p_0$. Normalize its nonzero entries to $1/p_0$. In \eqref{eq:path}, $\pi$ is then uniform on host edges. In a $C_4$-free host the two cross incidences between two states are both present exactly when the states share an endpoint. Thus the open-strip law is the stationary four-step walk choosing uniformly among the $d+e-1$ edges sharing an endpoint with the current edge, including itself.
+
+First prove $m\ge j$. In $L^2(\pi)$ let $P_X,P_Y$ be conditional expectations on the row and column, and $\Pi$ expectation onto constants. The integral kernel of $P_XP_Y$ relative to $\pi$ is $D(s,t)=W(x_s,y_t)$, by two conditional averages. Hence $m-j=\Tr[T^4(P_XP_Y-\Pi)]$ by path reversal. Let $(f_i,g_i,\sigma_i)$ be the nonconstant singular pairs of $W$, with $Wg_i=\sigma_i f_i$ and $W^* f_i=\sigma_i g_i$, and lift them to $F_i=f_i(x),G_i=g_i(y)$. Then $P_XP_Y-\Pi=\sum_i\sigma_i F_i\otimes G_i$ in rank-one operator notation, and $\ip{F_i}{G_i}_\pi=\sigma_i$. Counting the two stars through an edge and subtracting their common edge gives, for $c=(Np_0^2)^{-1}$,
+\[
+ TF_i=c\big((d-1)F_i+e\sigma_iG_i\big),\qquad
+ TG_i=c\big((e-1)G_i+d\sigma_iF_i\big).
+\]
+The cone of their nonnegative combinations is invariant and any two elements in it have nonnegative inner product. The trace difference is therefore $\sum_i\sigma_i\ip{T^2F_i}{T^2G_i}_\pi\ge0$.
+
+For $h\ge m$, let $q$ be the chance the ends share an endpoint, and $b$ the chance that one specified cross incidence is present. Reversal gives both incidences probability $b$, hence $2b\le1+q$. By \eqref{eq:path}, $h/j=q/p_0^2$ and $m/j=b/p_0$, so $q\ge p_0/(2-p_0)$ suffices. If either degree is one, $q=1$. Interchange sides so $d\ge e\ge2$. Remaining throughout at the original row, or throughout at the original column, gives
+\[
+ q\ge\frac{d^4+e^4-1}{(d+e-1)^4}\ge\tfrac18.
+\]
+The common walk stays fixed, and $d^4+e^4\ge(d+e)^4/8$ with $(d+e)^4-(d+e-1)^4\ge8$. Counting distinct second neighbors on each side gives
+\[
+ p_0\le\min\!\left(\frac{e}{1+d(e-1)},\frac{d}{1+e(d-1)}\right)\le\frac2{d+1}.
+\]
+Thus $d\ge8$ suffices. For $2\le e\le d\le7$, substituting this minimum in $p_0/(2-p_0)$ and cross-multiplying leaves only $(2,2),(3,3)$ among the 21 pairs. For $(2,2)$ the walk is the lazy walk on a cycle. Of the $3^4$ step sequences, $19+16+16=51$ have displacement $0,1,-1$, giving $q\ge51/81>1/2$. For $(3,3)$ the two stars already count 161 walks. Change row, return, then change column and stay in the original row. These are $2\cdot2\cdot3$ new walks; interchanging row and column supplies twelve more. Hence $q\ge185/625>3/11$. These two thresholds follow from the respective degree bounds. This completes Theorem~\ref{th:strip}.
+
+\section{The first reversal and the cost of closing the strip}
+Adding a single factor to a mean-one product can decrease its integral. The geometry of the smallest such source is quite constrained when the two marginals are constant. The same distinction between a global density and a conditional gain arises in two approaches to closing the strip.
+
+\begin{theorem}[Edge deletion, entropy, and pair peeling]\label{th:obstructions}
+The following statements hold.
+\begin{enumerate}
+\item For every mean-one nonnegative biregular host and every simple bipartite $G$ with at most eight edges, $t(G,W)\ge t(G-e,W)$ for each edge $e$. Two four-cycles joined by a ninth edge reverse this comparison. With arbitrary marginals, splitting an edge off a cubic row can first reverse at four edges.
+\item All three closing comparisons can reverse at the same supported central rung on a four-atom biregular host. The common-column entropy bound can have arbitrarily large negative right-hand side. The geometric symmetrization over the five rows has no uniform positive lower bound.
+\item In the centered transverse sign model of the half-rank construction, the triples of a connected simple cubic bipartite source peel until each surviving component is either a repeated triple or the four faces of a tetrahedron. Only the cube source permits the latter. For every other such source the model value is at least one, and it is exactly one if there are no repeated triples. For $H$ with one coordinate and arbitrary type-dependent marks the stronger lower bound is $1+5\tau+4\tau^2$, where $\tau$ is the sum of fourth powers of the singular values of the conditional mean mark.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Eight edges suffice for monotonicity}
+Integrate away leaf edges. If the marked edge becomes a leaf, the two densities agree. Otherwise the same unmarked leaves disappear on both sides, and components away from the marked edge factor. Up to reversing the bipartition, the nonempty leafless graphs with at most eight edges comprise the following list.
+\[
+\begin{array}{ll}
+ C_4,\ C_6,\ C_8;&\text{two disjoint }C_4\text{'s, or two }C_4\text{'s meeting at one vertex},\\
+ \theta(2,2,2),\ \theta(2,2,4),\ \theta(1,3,3);&
+ K_{2,4},\ K_{3,3}-e_0 .
+\end{array}
+\]
+Here $\theta(i,j,k)$ has three internally disjoint paths of the indicated lengths between the same two vertices. To see completeness, a connected leafless graph of cycle rank one is a cycle. At cycle rank two the sum of $\deg-2$ is two, giving a theta, two cycles meeting, or two disjoint cycles joined by a path. The last needs at least nine edges. All three theta lengths have the same parity and at most one is one. At cycle rank at least three there are at most six vertices. The only bipartitions admitting at least three independent cycles within eight edges are $2+4$ and $3+3$, each requiring eight edges. Two cyclic components already need eight edges.
+
+Write $Q=WW^*$ and $L=WW^*W$, with operator composition against marginal probabilities. Both $W$ and $Q$ preserve constants in both directions. Every even cycle has density at least one, since its two equal-length paths give the square of a half-path kernel of mean one. Two inequalities used repeatedly are
+\begin{equation}\label{eq:core}
+ t(C_6,W)=\int L^2\le\int Q^2=t(C_4,W),\qquad
+ t(\theta(1,3,3),W)=\int W L^2\ge t(C_4,W)^2.
+\end{equation}
+For the first, $L(x,y)$ averages $Q(x,x')$ under $W(x',y)d\mu(x')$. Apply Jensen and integrate. The second is Jensen under $W\,d\mu\,d\nu$, since $\int WL=t(C_4,W)$.
+
+A deleted cycle prunes to a tree. For two cycles meeting at a vertex the full density is $\E r^2$, with $r$ the rooted four-cycle density. Deletion gives $\E r\ge1$. Disjoint cycles factor. In $K_{2,k}$ for $k=3,4$ the comparison is $\int Q^k\ge\int Q^{k-1}$ by the power means and $\int Q=1$. Deleting in the domino $\theta(1,3,3)$ leaves $C_4$ or $C_6$ after pruning, so \eqref{eq:core} applies. From $\theta(2,2,4)$ one likewise obtains one of those two cycles. If $F_{ab}(x)=W(x,a)W(x,b)$, integrating the middle of the length-four path yields
+\[
+ t(\theta(2,2,4),W)=\E_{a,b}\int(QF_{ab})^2d\mu
+ \ge\E_{a,b}\left(\int F_{ab}d\mu\right)^2=t(C_4,W).
+\]
+
+It remains to treat $K_{3,3}-e_0$. Write $T_3(x,x',z)=\int W(x,y)W(x',y)W(z,y)d\nu(y)$. Exposing two degree-three rows gives
+\[
+ t(K_{3,3}-e_0,W)=\int Q(x,x')\E_z T_3(x,x',z)^2\,d\mu(x)d\mu(x')\ge\int Q^3
+\]
+because $\E_z T_3=Q$. The same bound holds on the transposed host. Deletion and pruning leave a $K_{2,3}$ in either orientation or the domino. For the domino, Jensen in the first averaging formula for $L$ gives
+\[
+ \int W(x,y)L(x,y)^2\,d\mu(x)d\nu(y)\le\int Q(x,x')^3\,d\mu(x)d\mu(x').
+\]
+These are all ten cases. All kernels used here are nonnegative. Conditional Jensen and Tonelli apply also to extended integrals, using monotone truncation of the integrands within the conditional averages.
+
+\subsection{The ninth edge}
+On two disjoint four-cycles, attaching a bridge correlates the two rooted cycle densities. Constant marginals control their means but leave that correlation free to have either sign. A three-atom host already makes the two rooted values anticorrelated across the bridge.
+
+On uniform atoms put $W=\tfrac35\left(\begin{smallmatrix}0&3&2\\3&0&2\\2&2&1\end{smallmatrix}\right)$. Its marginals are one. Squaring $Q(x,x')$ pointwise and averaging over $x'$ gives the rooted four-cycle values $r=(747,747,627)/625$ on either side. Join one row of the first square to a column of the second. The gain of the joining edge is
+\[
+ \E_{x,y}r(x)(W(x,y)-1)r(y)
+      =\frac{499209-499849}{390625}=-\frac{128}{78125}.
+\]
+This proves sharpness. The same graph occurs inside the ladder when its first and last open squares are joined by $x_4y_0$.
+
+For arbitrary marginals compare a cubic row with its split into a degree-two row and a leaf, all three neighbors distinct. At three edges the gain is $\E r^3-\E r^2\E r\ge0$ for the row degree $r$, since increasing functions of the same variable are positively correlated. With a fourth edge attach a new row at the singleton's column. Take $W=\operatorname{diag}(2,1)$, row masses $(1/10,9/10)$ and equal column masses. Put $r(x)=\E_yW(x,y)$ and $u(x)=\E_yW(x,y)s(y)$. Then $r=(1,1/2)$, $u=(1/5,9/20)$, and the joined and split densities are $\E r^2u=97/800$ and $\E r^2\E u=221/1600$. Their difference is $-27/1600$.
+
+\subsection{Conditioning at the middle rung}
+Conditioned on the middle rung of the four-step strip, its two arms are independent. A pointwise closing inequality would therefore reduce the problem to two identical endpoint laws. A light central rung can instead direct both arms towards a region where either closing factor is small.
+
+Use the same row and column masses $(2,3,2,1)/8$. Set $\eta=1/100$, $z=\eta-\eta^2/4$, and take
+\[
+ W=\begin{pmatrix}
+ 1/2&1+2z/3&2-z&0\\
+ 1+2z/3&2-4z/9&0&0\\
+ 2-z&0&\eta&4-\eta^2/2\\
+ 0&0&4-\eta^2/2&\eta^2
+ \end{pmatrix}.
+\]
+Multiplying by the mass vector gives $\ind$. Pin the middle rung $r$ to the last diagonal entry, which has positive mass $\pi_r$. In the notation of \eqref{eq:path} the conditional endpoint probability at $t$ is
+\[
+ \alpha_t=\frac{\pi_t\sum_s T(r,s)\pi_sT(s,t)}
+                    {\sum_u\pi_u\sum_s T(r,s)\pi_sT(s,u)} .
+\]
+The pinned ratios are $h_r/j_r=\alpha^\top T\alpha$ and $m_r/j_r=\alpha^\top D\alpha$, using arrays of kernel values. Substitution into this finite sum gives the rational enclosures
+\[
+ 0.6565<h_r/j_r<0.6566,\qquad 0.8092<m_r/j_r<0.8093.
+\]
+Thus $h_r<m_r<j_r$, although the integrated values on this host satisfy $h>m>j>1$ by direct substitution in \eqref{eq:path}. As $\eta\downarrow0$ the first step to the third diagonal state has mass of order $\eta$, while every other first-step mass is $O(\eta^2)$. From the third diagonal state only the first diagonal endpoint retains positive limiting weight. Hence the two ratios tend to $1/4$ and $1/2$. Already at the fixed displayed parameter, tensor powers at the repeated root send all three pinned comparison ratios to zero.
+
+An endpoint entropy budget gives a second way to see the cost of prescribing local data. On a finite mean-one biregular host put $E_{st}=\pi_s\pi_t T^{[4]}(s,t)$ and $C_{st}=E_{st}T(s,t)$, of masses $j,h$. With both endpoint marginals prescribed to equal $\pi$, the best absolute log bound is
+\[
+ \sup_{\gamma_1=\gamma_2=\pi}\sum_{s,t}\gamma_{st}\log(C_{st}/\gamma_{st}).
+\]
+Here entropy uses $0\log0=0$ and a positive mass on a zero of $C$ gives $-\infty$. Without a marginal restriction the supremum is $\log h$, since the difference is the relative entropy of $\gamma$ with respect to $C/h$. On a diagonal host with masses $w,1-w$ and nonzero entries $W_{ii}=1/w_i$, connectivity forces a common atom throughout each graph. Thus $t(C_4,W)=2$, $j=\sum w_i^{-3}$, $C_{ii}=w_i^{-5}$, and the only supported coupling is $\gamma_{ii}=w_i$. Its value is $6H(w,1-w)$, where $H$ is Shannon entropy. Relative to the open law one subtracts $\log j$. The result tends to $-\infty$ as $w\downarrow0$ while the four-cycle allowance $4\log t(C_4,W)$ is fixed.
+
+\subsection{The common column and the symmetrized five-row integral}
+For a mean-one biregular host put $T_k(x_1,\ldots,x_k)=\E_y\prod_iW(x_i,y)$ and $I_k=\int T_k\log T_k\,d\mu^k$. The measure $T_k\,d\mu^k$ is a probability. Integrating out the five ladder columns leaves five cyclic factors $T_3$. Under $T_5\,d\mu^5$ each of their three-row marginals is $T_3\,d\mu^3$. Jensen for the logarithm after this change of measure gives
+\begin{equation}\label{eq:entropy}
+ \log h\ge5 I_3-I_5 .
+\end{equation}
+On a zero of the sampling density we discard the nonnegative original integrand, so the same lower bound holds with the support convention above.
+
+Let rows be $(t,b)\in\F_q^2$, columns polynomials of degree at most two, with uniform measures, and $W((t,b),P)=q\ind_{b=P(t)}$. This kernel is biregular of mean one. Conditional on $k$ evaluation positions, the value vector lies uniformly in a space of dimension $s=\min(3,|\{t_1,\ldots,t_k\}|)$ by Vandermonde rank. Relative to independent uniform values its likelihood on that space is $q^{k-s}$. Hence $I_k=\E(k-s)\log q$, in particular $I_3=(3/q-1/q^2)\log q$ and $I_5\ge2\log q$. At $q=11$ the exact value of $(5I_3-I_5)/\log11$ is $-10074/14641$, obtained by counting the $11^k$ position tuples for $k=3,5$. The bound in \eqref{eq:entropy} tends to $-\infty$ along primes. Nevertheless every bipartite source on this host satisfies the Sidorenko inequality because fixing positions leaves homogeneous linear equations on the independent values and polynomial coefficients. For $e$ equations their joint probability is at least $q^{-e}$.
+
+Averaging the cyclic products over all permutations of the five rows and using the arithmetic--geometric mean inequality gives
+\begin{equation}\label{eq:sym}
+ h\ge G(W):=\E\prod_{t\in\binom{[5]}3} T_3(x_t)^{1/2}.
+\end{equation}
+Indeed each triple occurs with frequency $1/2$. We give an explicit host where this symmetrization loses a fixed factor. Let $k=10^8$, take $k^3$ uniform columns and take rows to be their uniform $k^2$-element subsets. Set $W(S,y)=k\ind_{y\in S}$. Both marginals are one. For three rows $T_3$ is their integer intersection size $N_t$.
+
+For nonnegative integers $r_t$ with $R=\sum r_t\le12$ we claim
+\begin{equation}\label{eq:slots}
+ \left|\E\prod_t(N_t)_{r_t}-1\right|
+ \le\delta:=4213597/k+396/k^2 .
+\end{equation}
+Partition the $R$ labeled slots by equality of their column choices. Slots of a single triple must be distinct. For all distinct slots the contribution is
+\[
+ (k^3)_R\prod_{i=1}^5\frac{(k^2)_{l_i}}{(k^3)_{l_i}},\qquad
+ \sum_i l_i=3R ,
+\]
+where $l_i$ counts the requirements in row $i$. Each ratio is at most $k^{-l_i}$, so the expression is at most one. For a lower bound, extract powers of $k$, bound denominators above by one and multiply the numerator factors $1-j/k^2$ or $1-j/k^3$. The sum of their deficits is at most $(5+1)\binom{12}{2}/k^2$. Any other admissible partition into $b$ blocks has one block requiring at least four different rows, since distinct triples use distinct three-subsets. All blocks require at least three. With $l_i$ now counting distinct columns in each row, its contribution is at most $k^{3b-\sum l_i}\le k^{-1}$. There are at most $\mathrm{Bell}(12)=4213597$ partitions, by $B_0=1$, $B_{n+1}=\sum_{i=0}^n\binom niB_i$. This proves \eqref{eq:slots}.
+
+For integers $n\ge0$, $\sqrt n\le P(n)=n-(n)_2/4+(n)_3/8$. Check $0,1,2,3$ and observe $P(n)-n=(n)_2(n-4)/8\ge0$ thereafter. Bound one square root in \eqref{eq:sym} by $P$ and each other root by $n$. The three resulting moments have at most twelve slots, giving
+\[
+ G(W)\le \tfrac78+\tfrac{11}{8}\delta
+    =\frac{18658739175001089}{20000000000000000}<0.933 .
+\]
+As $G$ multiplies under tensor products, it admits no universal positive lower bound. In particular no probability law on five rows with \emph{all ten} triple marginals prescribed to be $T_3$ can always have relative entropy at most $5I_3+O(1)$, since changing measure in the integral defining $G$ would give a uniform positive lower bound. Prescribing just the five cyclic marginals leaves a different problem.
+
+Even a cyclic covariance expansion can contain negative terms. Put
+\[
+ Q(a,b)=\E_y W(a,y)W(b,y),\qquad R_b(a,c)=T_3(a,b,c)-Q(a,b)Q(b,c).
+\] For each fixed $b$, $R_b$ is a covariance kernel under the column probability $W(b,y)d\nu(y)$. Expand the five cyclic triple factors as $R_b$ plus $Q(a,b)Q(b,c)$. On the uniform normalized cycle host $W(i,j)=(n/2)\ind_{i-j=\pm1\bmod n}$, the term choosing just two consecutive residuals at $n=5$ is $-109375/524288$, and that choosing all five at $n=3$ is $-3645/524288$. Explicitly, if $A$ is its binary adjacency and $c_{ij}=\sum_s A_{is}A_{js}$, the base and residual with middle row $i$ have numerators $n^2c_{ij}c_{il}$ and $2n^2\sum_sA_{is}A_{js}A_{ls}-n^2c_{ij}c_{il}$ over 16. Summing the five numerator products over $n^5$ row tuples and dividing by $(16n)^5$ gives the stated values.
+
+\section{Private pairs in the half-rank sign model}
+The source of OpenAI's counterexample has 22 triangular faces on 13 points, with each of its 33 point pairs used twice \cite[Table~1]{openai}. This permits a sign selected on one face to be matched on a second face. A cubic incidence source also has triangular faces, but most such sources cannot propagate the matching through all three corners of a face.
+
+Here is the finite sign model. The columns of a cubic bipartite graph are faces, each incident to a triple of distinct points. Different faces may give the same triple. Give every point $i$ an independent type $a_i$ and every face $f$ an independent type $b_f$, with one law on each side. Fix a finite coordinate set $J$. Conditional on the types, choose independently at each incidence $(i,f)$ a mark $z_{if}\in\{-1,0,1\}^J$ with law depending only on $(a_i,b_f)$. Zero indicates an inactive coordinate. For every occurring unordered point pair $e$ and coordinate $k$ draw an independent uniform sign $\eta_{e,k}$. With $c_0\in\{-1,1\}$ fixed, the model value is
+\begin{equation}\label{eq:sign}
+ \E\prod_f\prod_{\{i,j\}\subset f}\prod_{k\in J}
+  (1+c_0\eta_{\{i,j\},k}z_{if,k}z_{jf,k}).
+\end{equation}
+The centering condition of \cite[eq.~(3.7)]{openai} says that for each type pair and each nonempty $S\subseteq J$,
+$\E[\prod_{k\in S}z_{if,k}\mid a_i,b_f]=0$.
+
+\subsection{Peeling and the two possible components}
+Expand \eqref{eq:sign}. Each occurrence of a pair on a face receives a subset of coordinates. Averaging the independent pair signs forces even usage of each pair at each coordinate. If exactly one of the two pair labels at a corner is nonempty, integrating that incidence mark gives zero by centering. Since any two sides of a triangle meet, all three labels on a contributing face are nonempty or all three are empty. Every pair on a selected face must therefore be used by another selected face. Deleting a face with a private pair preserves all contributing terms. Repeating the deletion reduces \eqref{eq:sign} to the same expression on the surviving faces.
+
+At a surviving point $a$ form its link multigraph, inserting the edge $bc$ for each surviving face $abc$. This is loopless, has at most three edges, and each vertex on its support has degree at least two. Thus it is a triangle, a double edge or a triple edge. In a triangular link the faces are $abc,abd,acd$. At $b$ the two link edges $ac,ad$ force $cd$ as a third edge. The resulting four faces saturate all four points, so a connected cubic source containing them is the cube $K_{4,4}$ minus a matching. In a parallel-edge link the faces repeat the same triple. At each of its other points two parallel edges already occur and no different edge can be added without a leaf in the link. These components are two or three copies of one triple.
+
+In a repeated component condition on the three point types and on their shared pair signs. Averaging the product for one face over its independent face type and incidence marks gives a nonnegative random variable $F$ since each original factor lies in $\{0,1,2\}$. Its mean over the pair signs is one because within a single face no pair is repeated. Distinct copies are conditionally independent, hence contribute $\E F^s\ge1$ for multiplicity $s=2,3$. Residual components have disjoint point and face sets, so their expectations multiply. This proves the centered assertion of Theorem~\ref{th:obstructions}. The cube itself satisfies the density bound for the actual mean-one biregular kernels: it is the four-rung ladder, and its fourth transfer trace is at least $\ip{1}{T1}_\pi^4=t(C_4,W)^4\ge1$ by the spectral theorem. On $H$ the outer two points of each cyclic triple form a private pair. Heawood and M\"obius--Kantor have no four-cycle, so every pair in a face is private. Each of the three sources peels to the empty system in both orientations.
+
+\subsection{One coordinate with arbitrary biases}
+For $H$ take $|J|=1$ and allow arbitrary conditional mean $m(a,b)=\E[z\mid a,b]$. In this subsection $m$ denotes this operator between the two type spaces, and $\tau=\sum_i\sigma_i(m)^4$. The sign on each outer pair of a cyclic triple averages away. Each adjacent point pair appears on two faces. Its sign average leaves one plus the product of the marks at its four incidences, since $c_0^2=1$. Two of these marks, at the off-diagonal incidences of the corresponding square of the strip, occur in no other surviving square. Integrating them replaces them by their type means. The remaining diagonal incidences are iid rung states $s=(a,b,z)$ with independent types before sampling $z$. Thus \eqref{eq:sign} is the five-cycle density with kernel $1+B$, where
+\[
+ B(s,t)=z_s z_t m(a_s,b_t)m(a_t,b_s).
+\]
+On the product of the type spaces let $B_0(s,t)=m(a_s,b_t)m(a_t,b_s)$, suppressing the marks. The map $J_0f(a,b,z)=zf(a,b)$ is a contraction and $B=J_0B_0J_0^*$. In singular bases $m=\sum_i\sigma_i f_i\otimes g_i$, the operator $B_0$ exchanges $f_i\otimes g_j$ with $f_j\otimes g_i$ with weight $\sigma_i\sigma_j$ and vanishes on the remaining space. Since $\sum\sigma_i^2=\E m^2\le1$, $\|B\|_{\rm op}\le1$. Also $\sum_i s_i(B)^4\le\sum_i s_i(B_0)^4=\tau^2$, where $s_i$ are singular values. Each contraction can only decrease them, by the rank-approximation characterization $s_i(A)=\min_{\rk L<i}\|A-L\|_{\rm op}$. It follows that $|\Tr B^5|\le\tau^2$.
+
+Put $b_k=\ip{1}{B^k1}$. Integrating the two diagonal marks gives $b_1=t(C_4,m)=\tau$. Self-adjointness gives $b_2,b_4\ge0$ and contraction gives $b_3=\ip{B1}{B(B1)}\ge-b_2$. Grouping the 32 subsets of the cycle by their path components gives
+\[
+ t(C_5,1+B)=1+5b_1+5b_1^2+5b_2+5b_1b_2+5b_3+5b_4+\Tr B^5.
+\]
+The two three-edge types are one path of length three and a disjoint edge and length-two path. Substitution now gives $t(C_5,1+B)\ge1+5\tau+4\tau^2$, completing Theorem~\ref{th:obstructions}.
+
+\subsection{Transfer to finite rank-layer kernels}\label{sec:transfer}
+We detail the connection with the actual nonnegative kernels, by estimating the transverse contribution. The local counts are the half-rank counts of \cite[\S4]{openai}. We include the estimates and give a second-moment proof of the joint sign approximation.
+
+Fix even $D=2r\ge12$ and let $q$ run through odd primes. On the uniform symmetric matrices $\mathcal S_D(\F_q)$ let $K_{\xi}$ be the indicator of rank $r$ and discriminant sign $\xi$, divided by the probability of that layer. The sign is the quadratic character $\chi$ of the determinant of the induced nonsingular form on the quotient by the radical. At each type pair average the product of $K_{z_k}(X_k-Y_k)$ over the active coordinates of the mark, with independent uniform matrices in different coordinates. This defines the mean-one biregular kernel $W_q$. Put $c_0=\chi((-1)^r)$. For fixed type sets, type and mark laws, and a fixed number of coordinates, the contribution where all within-face point differences are nonsingular in each coordinate differs from \eqref{eq:sign} by $o(1)$. In particular, the centered kernels have $\liminf_q t(G,W_q)\ge1$ for every connected cubic bipartite $G$, with the cube covered by its fourth trace. For one coordinate on $H$ the lower limit is at least $1+5\tau+4\tau^2$.
+
+\begin{proof}
+Write $b(n)=n(n+1)/2$. A uniform symmetric $n$-matrix is nonsingular of either given sign with probability $1/2+O(q^{-1})$ for fixed $n\ge1$. This follows by induction on the size of the leading minor, since the last Schur complement is a uniform scalar when that minor is invertible. There are
+$\genfrac{[}{]}{0pt}{}{n}{k}_{q}=\prod_{j=0}^{k-1}(q^n-q^j)/(q^k-q^j)=q^{k(n-k)}(1+O(q^{-1}))$ subspaces of dimension $k$, by counting ordered bases. With basis matrix $P$ for a prescribed image, its symmetric matrices of rank $k$ are uniquely $PRP^\top$ for nonsingular symmetric $R$ of size $k$. Their quotient sign is the sign of $\det R$. Thus the probability $\pi_\xi$ of a signed rank-$r$ layer in dimension $2r$ is $(1/2+O(q^{-1}))q^{-b(r)}$.
+
+For a nonsingular difference $B$ and rank-$r$ matrix $A$, $B-A$ has rank $r$ exactly when $AB^{-1}A=A$. Indeed complementary images make $AB^{-1}$ the projection onto the image of $A$ along that of $B-A$. Conversely an idempotent of rank $r$ has complementary idempotent of rank $r$. In a combined basis of these images, $B=A-(A-B)$ is congruent to a block sum of two nonsingular $r$-forms with a minus sign on the second block. Thus $\chi(\det B)=c_0\,\sgn_q(A)\sgn_q(A-B)$, where $\sgn_q$ is the quotient sign.
+
+For three active points set $B_i=X_1-X_{i+1}$ for $i=1,2$, $A=X_1-Y$, $Q=B_1^{-1}$, $L=B_1^{-1}-B_2^{-1}$. On transversality $B_1,B_2,B_2-B_1$ and $L$ are nonsingular. The projection identity says that a center $Y$ satisfying all rank conditions is equivalent to an $r$-space $U$ with basis $P$ such that $P^\top LP=0$ and $P^\top QP$ is nonsingular. Indeed $A=P(P^\top QP)^{-1}P^\top$. A failed pair-sign match makes the count zero. If all three match, the determinant identity for $L=B_1^{-1}(B_2-B_1)B_2^{-1}$ gives $\chi(\det L)=c_0$. It suffices to require the sign of $Q|_U$ at point 1, since the other two follow.
+
+A nonsingular $2r$-form of sign $c_0$ splits into hyperbolic planes. After diagonalization, isotropy in at least three variables follows because the sets of values $a x^2$ and $t-b y^2$ each have more than $q/2$ elements for $a,b\ne0$. An isotropic vector splits off a hyperbolic plane by choosing a vector pairing to one and adjusting its norm to zero. The last binary form splits precisely when its determinant has character $\chi(-1)$. In a split space the number of maximal isotropic $r$-spaces is $N_r=\prod_{j=0}^{r-1}(1+q^j)$. Indeed the nonzero isotropic vectors in coordinates $(x,y)$ satisfy $x^\top y=0$ and number $(q^r-1)(q^{r-1}+1)$. Counting incidences of isotropic lines and maximal spaces, and passing to the orthogonal quotient at a line, gives $N_r=(1+q^{r-1})N_{r-1}$ with $N_0=1$.
+
+For any family of $M$ distinct $r$-subspaces let $f(Q)$ be the fraction on which a uniform symmetric $Q$ restricts nonsingularly with a specified sign. Then $\E|f(Q)-1/2|=O(q^{-1/2}+M^{-1/2})$. Each restriction has the preceding sign law. Two restrictions share only their common principal block on the intersection. Outside an event of probability $O(q^{-1})$ this block is nonsingular (the empty block is allowed), and the two remaining Schur complements are independent uniform forms of positive size. The covariance is therefore $O(q^{-1})$, giving the assertion by variance. Conditioning $Q$ and $Q-L$ to be nonsingular costs a factor $1+O(q^{-1})$ in this mean absolute bound, uniformly in fixed $L$.
+
+On a matching triple the normalized center count is consequently
+\[
+ q^{-b(D)}N_r f(Q)/(\pi_{\xi_1}\pi_{\xi_2}\pi_{\xi_3})
+       =(16+O(q^{-1}))f(Q).
+\]
+Before conditioning, $B_1,B_2$ are independent uniform symmetric matrices. Inverting them on their nonsingular locus and fixing $L$ makes $Q$ uniform subject to $Q,Q-L$ nonsingular. The indicator of the matches may be bounded by one inside the mean absolute error. Hence the count differs in mean on the transverse event from 8 times the match indicator by $O(q^{-1/2})$. It is uniformly bounded there. For two active points, the admissible images are all $r$-subspaces with nonsingular $Q$ restriction of the required sign. On a match the count is $q^{-b(D)}\genfrac{[}{]}{0pt}{}{D}{r}_{q} f(Q)/(\pi_{\xi_1}\pi_{\xi_2})=(4+O(q^{-1}))f(Q)$, so the target is twice the match indicator with the same error. Zero or one active point has count one. These three target factors are exactly the local products in \eqref{eq:sign} with the actual determinant signs of the pair differences.
+
+It remains to average those signs. For any nonempty subset of distinct point pairs, choose a vertex incident to $s\ge1$ selected pairs. At each point $i$ expose the matrix entries other than the last diagonal scalar $a_i$. The leading minors of all $s$ differences at the chosen vertex are invertible except with probability $O(q^{-1})$. Their determinant characters as functions of its remaining scalar $x$ are fixed signs times $\chi(x-u_l)$, $1\le l\le s$. By the scalar Schur complement, $u_l$ equals the corresponding neighbor's last diagonal scalar plus a fixed shift. Hence the $u_l$ are independent uniform scalars before conditioning on the other determinant signs. The factors away from the chosen vertex are bounded by one and independent of $x$. Taking the $x$ average first, their correlations with the shifts cost at most
+\[
+ \E_{u_1,\ldots,u_s}\left|\E_x\prod_l\chi(x-u_l)\right|=O(q^{-1/2}).
+\]
+By Cauchy--Schwarz it suffices to expand the second moment in $x,y$. The one-shift expectation is $1-1/q$ for $x=y$ and $-1/q$ for $x\ne y$, since $(x-u)/(y-u)$ takes every value except one as $u\ne y$ varies. Independence of the shifts yields $q^{-1}(1-1/q)^s+(1-1/q)(-1/q)^s$. Every nonempty sign moment therefore tends to zero. Discarding zero determinants costs $O(q^{-1})$, and expansion of each sign-vector indicator proves convergence in total variation to independent uniform signs.
+
+Conditional on point matrices and fixed marks, distinct face centers and coordinates are independent. Uniform boundedness on the transverse event lets us telescope the product and control its replacement error by a constant times the sum of the local mean absolute errors. The finite sign law then gives \eqref{eq:sign} up to $o(1)$, also when $c_0$ varies with $q$. Finally the discarded part of the original density is nonnegative. This proves the claimed lower limits. They concern fixed choices of types and coordinates as $q$ grows.
+\end{proof}
+
+\section{The remaining fifth-moment problem}
+The signs at exponents $5/4$ and $2$ rule out a spectral interpolation proof through pseudo-positivity. Equation~\eqref{eq:fifth} shows exactly where that inference loses the fifth moment on the anti-flag family. For a general normalized biregular host the remaining assertion is $h\ge1$. In the notation of \eqref{eq:path}, if $\beta$ is the endpoint law of the open path, it is equivalent to $\E_\beta T\ge1/j$. The stronger closing inequalities would suffice. The pinned and entropy examples quantify the losses incurred by three particular choices of conditioning. The unrestricted fifth-moment inequality remains open.
+
+\paragraph{Finite verification.}
+The accompanying program \texttt{scripts/verify\_all.py} computes the coefficient arrays from the recurrences in the proofs. It counts two-step walks by bitset intersections from one flag to every target in dimensions $3,4,5,6,8$. This covers each starting flag by the action $(x,y)\mapsto(gx,g^{-\top}y)$, transitive because $x\cdot y=1$ gives a basis consisting of $x$ and a basis of $\ker y$. Separate dense diagonalizations in dimensions three through five are numerical cross-checks. The finite inequalities use integer or rational arithmetic. The program enumerates ten leafless cores and 426 marked-edge comparisons on three hosts in both orientations. It also checks the peeling classification on all 573 labeled multisystems on three through five available points with point degrees at most three, and on 3600 fixed-seed samples on six and seven points. The general dimension, host and peeling statements follow from the proofs above.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the questions on Rossman's spectral conjectures and the M\"obius ladder $K_{5,5}\setminus C_{10}$, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, exact verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{cl} D. Conlon and J. Lee, \emph{Finite reflection groups and graph norms}, Adv. Math. \textbf{315} (2017), 130--165. \href{https://arxiv.org/abs/1611.05784}{arXiv:1611.05784}.
+\bibitem{cr} L. N. Coregliano and A. A. Razborov, \emph{Biregularity in Sidorenko's conjecture}, preprint, 2021. \href{https://arxiv.org/abs/2108.06599}{arXiv:2108.06599}.
+\bibitem{openai} OpenAI, \href{https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026}{\emph{A counterexample to Sidorenko's conjecture}}, preprint, September 23, 2026.
+\bibitem{pankov} M. Pankov and A. Pasini, \emph{Four relations on the set of point-hyperplane anti-flags}, preprint, 2026. \href{https://arxiv.org/abs/2603.05416}{arXiv:2603.05416}.
+\bibitem{rossman} B. Rossman, \emph{On Sidorenko's conjecture for bipartite M\"obius ladders}, preprint, May 8, 2025. \href{https://users.cs.duke.edu/~br148/sidorenko-mobius.pdf}{Author's manuscript}.
+\bibitem{schmidt} F. Schmidt, \emph{Canonical symmetric--exterior spectral decomposition, cubic moment reduction, and partial resolution of Rossman's conjectures on Sidorenko's conjecture for bipartite M\"obius ladders ($K_{5,5}\setminus C_{10}$)}, preprint, October 2026. \href{https://github.com/enzocage/Sidorenko-K55-C10-Spectral-Decomposition}{Manuscript and source}.
+\bibitem{sid91} A. F. Sidorenko, \emph{Inequalities for functionals generated by bipartite graphs}, Diskret. Mat. \textbf{3} (1991), no.~3, 50--65. English translation, Discrete Math. Appl. \textbf{2} (1992), no.~5, 489--504. \href{https://doi.org/10.1515/dma.1992.2.5.489}{doi:10.1515/dma.1992.2.5.489}.
+\bibitem{sid93} A. Sidorenko, \emph{A correlation inequality for bipartite graphs}, Graphs Combin. \textbf{9} (1993), nos.~2--4, 201--204. \href{https://doi.org/10.1007/BF02988307}{doi:10.1007/BF02988307}.
+\end{thebibliography}
+\end{document}

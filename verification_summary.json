@@ -1,0 +1,142 @@
+{
+  "binary_weights": {
+    "density_ratio": "154113166307124836578125/151115727451828646838272",
+    "edge_subsets": 32768,
+    "newton_positive": [
+      [
+        144,
+        110
+      ],
+      [
+        144,
+        110
+      ]
+    ]
+  },
+  "edge_deletion": {
+    "cores": 10,
+    "four_edge_split": "-27/1600",
+    "marked_comparisons": 426,
+    "ninth_edge": "-128/78125"
+  },
+  "entropy": {
+    "common_column_gap": "-10074/14641",
+    "cyclic_terms": [
+      "-109375/524288",
+      "-3645/524288"
+    ],
+    "symmetrized_upper": "18658739175001089/20000000000000000"
+  },
+  "fourier": {
+    "bernstein_positive": [
+      504,
+      345,
+      1160,
+      1824
+    ],
+    "flows": [
+      729,
+      243,
+      81,
+      6561,
+      19683
+    ],
+    "ranks": [
+      4,
+      4,
+      4,
+      6,
+      7
+    ]
+  },
+  "one_coordinate": {
+    "density": "635476535278647/607687873272704",
+    "subsets": 32,
+    "tau": "23/2744"
+  },
+  "other_biregular_classes": {
+    "degree_pairs": 21,
+    "exceptional": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "third_moment_expansions": 3
+  },
+  "pair_peeling": {
+    "exhaustive": 573,
+    "named_orientations": 6,
+    "sampled": 3600,
+    "total": 4173
+  },
+  "quadratic_character_shift_checks": 12,
+  "rank_two": [
+    {
+      "degrees": [
+        3,
+        8
+      ],
+      "row_minima": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "degrees": [
+        2,
+        6
+      ],
+      "row_minima": [
+        "5",
+        "19/4",
+        "9/2"
+      ]
+    }
+  ],
+  "spectral": {
+    "Z2": "241196/263169",
+    "Z5": "584855788033/584844679404",
+    "deficit": -140,
+    "dense_dimensions": [
+      3,
+      4,
+      5
+    ],
+    "flag_targets": {
+      "3": 28,
+      "4": 120,
+      "5": 496,
+      "6": 2016,
+      "8": 32640
+    },
+    "fractional_upper": "-7983/40",
+    "tensor_17_gap": "-84609/10562500",
+    "tensor_square_hinges": [
+      40320,
+      44688
+    ],
+    "weyl_norm_upper": "65025/68719476736"
+  },
+  "steiner_newton_positive": [
+    [
+      2726,
+      2015
+    ],
+    [
+      4080,
+      2700
+    ]
+  ],
+  "strip": {
+    "pinned_h_over_j": "712714701746853948541394185954177910610006471383958065163457/1085578766886563789344557158142878849882366245510428800000000",
+    "pinned_m_over_j": "197671049772883094181590569338499973648799993081877636447/244255222549476852602525360582147741223532405239846480000",
+    "rectangular_hosts": 63
+  }
+}
